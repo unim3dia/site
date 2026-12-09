@@ -107,14 +107,14 @@
     /* a quiet invitation: the windows lift one after another, twice, and a faint hint fades in; both stop at the first click */
     @keyframes wf-lift{0%,100%{translate:0 0}40%{translate:0 -1.2cqw}}
     @keyframes wf-hint-in{from{opacity:0}to{opacity:1}}
-    .wf-desk:not(.is-touched) .wf-window{animation:wf-lift 1.1s ease-in-out 2 both}
-    .wf-desk:not(.is-touched) .wf-browser{animation-delay:1.6s}
-    .wf-desk:not(.is-touched) .wf-mail{animation-delay:1.9s}
-    .wf-desk:not(.is-touched) .wf-ai{animation-delay:2.2s}
-    .wf-desk:not(.is-touched) .wf-notes{animation-delay:2.5s}
-    .wf-hint{position:absolute;left:3%;bottom:4%;z-index:6;font-family:var(--sans);font-weight:800;font-size:clamp(8px,1.4cqw,11px);line-height:1;letter-spacing:.1em;text-transform:uppercase;color:#ffffffa6;pointer-events:none;animation:wf-hint-in .8s ease 1.4s both;transition:opacity .4s ease}
+    .wf-desk.is-nudging:not(.is-touched) .wf-window{animation:wf-lift 1.1s ease-in-out 2 both}
+    .wf-desk.is-nudging .wf-browser{animation-delay:.5s}
+    .wf-desk.is-nudging .wf-mail{animation-delay:.8s}
+    .wf-desk.is-nudging .wf-ai{animation-delay:1.1s}
+    .wf-desk.is-nudging .wf-notes{animation-delay:1.4s}
+    .wf-hint{position:absolute;left:3%;bottom:4%;z-index:6;font-family:var(--sans);font-weight:800;font-size:clamp(8px,1.4cqw,11px);line-height:1;letter-spacing:.1em;text-transform:uppercase;color:#ffffffa6;pointer-events:none;animation:wf-hint-in .8s ease .4s both;transition:opacity .4s ease}
     .wf-desk.is-touched .wf-hint{opacity:0;animation:none}
-    @media (prefers-reduced-motion:reduce){.wf-window{transition:none}.wf-desk:not(.is-touched) .wf-window{animation:none}}
+    @media (prefers-reduced-motion:reduce){.wf-window{transition:none}.wf-desk.is-nudging:not(.is-touched) .wf-window{animation:none}}
     .expand-image{position:absolute;right:15px;bottom:15px;z-index:4;width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(20,20,18,.22);border-radius:50%;background:rgba(255,253,248,.88);color:#171712;cursor:pointer;box-shadow:0 5px 18px rgba(0,0,0,.18);opacity:0;transform:scale(.8);transition:opacity .2s ease,transform .2s ease,background .2s ease;backdrop-filter:blur(8px)}
     .project-card.is-front .expand-image{opacity:1;transform:scale(1)}
     .project-card:not(.is-front) .expand-image{pointer-events:none}
@@ -1775,6 +1775,15 @@
           cycleDeck(deck,1);
         });
       }
+      deck.querySelectorAll('.wf-desk').forEach(desk=>{
+        // play the invitation each time the desktop scrolls into view, until someone has clicked a window
+        new IntersectionObserver(([entry])=>{
+          desk.classList.remove('is-nudging');
+          if(!entry.isIntersecting) return;
+          void desk.offsetWidth;
+          desk.classList.add('is-nudging');
+        },{threshold:.6}).observe(desk);
+      });
       deck.querySelectorAll('.wf-window').forEach(win=>{
         win.addEventListener('pointerdown',event=>event.stopPropagation());
         win.addEventListener('click',()=>{win.closest('.wf-desk').classList.add('is-touched');win.setAttribute('aria-pressed',String(win.getAttribute('aria-pressed')!=='true'));});
