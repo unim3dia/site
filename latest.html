@@ -85,6 +85,26 @@
     .project-card[data-shape="phone"] .card-media::after{content:"";position:absolute;left:50%;top:6px;width:58px;height:14px;border-radius:999px;background:#090a08;transform:translateX(-50%);box-shadow:0 0 0 1px rgba(255,255,255,.08)}
     .project-card[data-shape="portrait"] .card-media{border-radius:13px}
     .card-media img{width:100%;height:100%;object-fit:cover;pointer-events:none;background:transparent}
+    /* Workframe: the first card is a tiny desktop with four clickable windows and a Play trailer button */
+    .wf-desktop-card .card-media{container-type:inline-size;background:radial-gradient(120% 100% at 30% 0%,#1d1c22,#0c0c0f 70%)}
+    .wf-desktop-card .card-media>img{display:none}
+    .wf-desk{position:absolute;inset:0}
+    .wf-window{all:unset;box-sizing:border-box;position:absolute;border-radius:1cqw;background:#2b2b2e;cursor:pointer;--glow:#fff;border:.25cqw solid #ffffff22;box-shadow:0 .6cqw 2cqw -.6cqw #000a;overflow:hidden;transition:border-color .3s ease,box-shadow .3s ease}
+    .wf-window::before{content:attr(data-title);position:absolute;left:0;right:0;top:0;height:3cqw;text-align:center;line-height:3cqw;font-size:clamp(7px,1.1cqw,12px);color:#ffffffc0;font-weight:500;background:radial-gradient(circle at 1.4cqw 50%,#ff5f57 .38cqw,transparent .42cqw),radial-gradient(circle at 2.7cqw 50%,#febc2e .38cqw,transparent .42cqw),radial-gradient(circle at 4cqw 50%,#28c840 .38cqw,transparent .42cqw)}
+    .wf-window::after{content:"";position:absolute;left:2cqw;right:2cqw;top:4.6cqw;bottom:2cqw;background:repeating-linear-gradient(180deg,#ffffff17 0 .7cqw,transparent .7cqw 2cqw);-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent 100%);mask-image:linear-gradient(90deg,#000 70%,transparent 100%)}
+    .wf-window[aria-pressed="true"]{border-color:var(--glow);box-shadow:0 0 1.6cqw .2cqw color-mix(in srgb,var(--glow) 70%,transparent),0 .6cqw 2cqw -.6cqw #000a}
+    .wf-window:hover{background:#323236}
+    .wf-window:focus-visible{outline:.3cqw solid #fff;outline-offset:.3cqw;z-index:5}
+    .wf-browser{--glow:#35c46a;left:3%;top:16%;width:45%;height:62%;z-index:1}
+    .wf-mail{--glow:#4a7dff;left:41%;top:10%;width:50%;height:50%;z-index:2}
+    .wf-ai{--glow:#e8814a;left:22%;top:38%;width:52%;height:70%;z-index:3}
+    .wf-notes{--glow:#f0508a;left:52%;top:50%;width:42%;height:62%;z-index:4}
+    .wf-dock{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);display:flex;gap:8px;padding:6px 12px;border-radius:12px;background:#ffffff30;backdrop-filter:blur(6px);z-index:6}
+    .wf-dock i{width:clamp(12px,2.6cqw,20px);aspect-ratio:1;border-radius:5px;background:#ffffffc0}
+    .wf-dock i:nth-child(1){background:#4aa3ff}.wf-dock i:nth-child(2){background:#ffcc33}.wf-dock i:nth-child(3){background:#35c759}.wf-dock i:nth-child(4){background:#ff5e57}.wf-dock i:nth-child(5){background:#b98cff}
+    .project-card.wf-desktop-card .expand-image{left:50%;top:50%;right:auto;bottom:auto;translate:-50% -50%;width:auto;height:auto;padding:11px 20px 11px 12px;border-radius:999px;display:flex;align-items:center;gap:10px;z-index:7;font:600 15px/1 var(--sans,system-ui);white-space:nowrap}
+    .wf-desktop-card .expand-image .play-icon{width:30px;height:30px;padding:7px;border-radius:50%;background:#fff;color:var(--section-accent);fill:currentColor;stroke:none;flex:none}
+    @media (prefers-reduced-motion:reduce){.wf-window{transition:none}}
     .expand-image{position:absolute;right:15px;bottom:15px;z-index:4;width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(20,20,18,.22);border-radius:50%;background:rgba(255,253,248,.88);color:#171712;cursor:pointer;box-shadow:0 5px 18px rgba(0,0,0,.18);opacity:0;transform:scale(.8);transition:opacity .2s ease,transform .2s ease,background .2s ease;backdrop-filter:blur(8px)}
     .project-card.is-front .expand-image{opacity:1;transform:scale(1)}
     .project-card:not(.is-front) .expand-image{pointer-events:none}
@@ -1142,6 +1162,48 @@
         ]
       },
       {
+        "id": "workframe",
+        "short": "Workframe",
+        "title": "Workframe",
+        "description": "Color-code your windows. New app.",
+        "labels": [
+          "Desktop App",
+          "Productivity Tool"
+        ],
+        "colors": {
+          "bg": "#dde5f3",
+          "ink": "#18223a",
+          "muted": "#44527a",
+          "accent": "#4a7dff",
+          "accent2": "#e8814a",
+          "paper": "#fffdf8"
+        },
+        "cards": [
+          {
+            "src": "latest-assets/Workframe/Workframe Jack.mp4",
+            "thumb": "latest-thumbs/Workframe/Workframe Jack.jpg",
+            "shape": "landscape",
+            "ratio": "16 / 9",
+            "mediaType": "video",
+            "desktop": true
+          },
+          {
+            "src": "latest-assets/Workframe/Workframe Tall.mp4",
+            "thumb": "latest-thumbs/Workframe/Workframe Tall.jpg",
+            "shape": "phone",
+            "ratio": "9 / 16",
+            "mediaType": "video"
+          },
+          {
+            "src": "latest-assets/Workframe/Workframe Glow.mp4",
+            "thumb": "latest-thumbs/Workframe/Workframe Glow.jpg",
+            "shape": "phone",
+            "ratio": "9 / 16",
+            "mediaType": "video"
+          }
+        ]
+      },
+      {
         "id": "afterimage",
         "short": "Afterimage",
         "title": "Afterimage",
@@ -1242,7 +1304,7 @@
       }
     );
 
-    const projectOrder=['rottenbeach','artisanalcoffees','playframe','megamables','clone','howmany','setshift','deadshift','aircheck','cinemadoctor','thoughtzapper','thelastredthing','books','quieters','suds','mayas-memories','nissim-dance-library','afterimage'];
+    const projectOrder=['rottenbeach','artisanalcoffees','playframe','workframe','megamables','clone','howmany','setshift','deadshift','aircheck','cinemadoctor','thoughtzapper','thelastredthing','books','quieters','suds','mayas-memories','nissim-dance-library','afterimage'];
     projects.sort((a,b)=>projectOrder.indexOf(a.id)-projectOrder.indexOf(b.id));
 
     const root=document.documentElement;
@@ -1276,6 +1338,15 @@
     fieldStops.push(`${projects.at(-1).colors.bg} 100%`);
     projectsRoot.style.setProperty('--page-field',`linear-gradient(to bottom,${fieldStops.join(',')})`);
 
+    // Workframe's first card is a small Mac desktop: click a window to switch its colored highlight on or off.
+    const WORKFRAME_DESKTOP=`<div class="wf-desk" role="group" aria-label="A Mac desktop with four windows. Click a window to switch its highlight on or off.">
+      <button class="wf-window wf-browser" type="button" aria-pressed="true" data-title="Browser" aria-label="Browser window highlight"></button>
+      <button class="wf-window wf-mail" type="button" aria-pressed="true" data-title="Mail" aria-label="Mail window highlight"></button>
+      <button class="wf-window wf-ai" type="button" aria-pressed="true" data-title="AI" aria-label="AI window highlight"></button>
+      <button class="wf-window wf-notes" type="button" aria-pressed="true" data-title="Notes" aria-label="Notes window highlight"></button>
+      <span class="wf-dock" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </div>`;
+
     function sectionMarkup(project,index){
       const nextColor=projects[index+1]?.colors.bg||project.colors.bg;
       const style=`--section-bg:${project.colors.bg};--next-bg:${nextColor};--section-ink:${project.colors.ink};--section-muted:${project.colors.muted};--section-accent:${project.colors.accent};--section-accent-2:${project.colors.accent2};--section-paper:${project.colors.paper}`;
@@ -1293,9 +1364,9 @@
         const pdfSource=project.bookPdfs?.[cardIndex]||'';
         const previewDir=project.bookPreviewDirs?.[cardIndex]||'';
         const pageCount=project.bookPageCounts?.[cardIndex]||5;
-        const expandButton=project.bookTitles&& !pdfSource?'':`<button class="expand-image" data-expand type="button" aria-label="${expandLabel}">${expandIcon}</button>`;
-        return `<article class="project-card" data-card="${cardIndex}" data-pdf="${encodeURI(pdfSource)}" data-preview-dir="${encodeURI(previewDir)}" data-page-count="${pageCount}" data-shape="${card.shape}" data-media-type="${card.mediaType}" data-caption="${encodeURIComponent(card.caption||'')}" style="--card-ratio:${card.ratio}">
-          <div class="card-media"><img ${sourceAttribute} data-full-src="${fullImageSource}" alt="${project.bookTitles?.[cardIndex]||`${project.short} project image ${cardIndex+1}`}" draggable="false" decoding="async"></div>
+        const expandButton=project.bookTitles&& !pdfSource?'':`<button class="expand-image" data-expand type="button" aria-label="${expandLabel}">${expandIcon}${card.desktop?'<span>Play trailer</span>':''}</button>`;
+        return `<article class="project-card${card.desktop?' wf-desktop-card':''}" data-card="${cardIndex}" data-pdf="${encodeURI(pdfSource)}" data-preview-dir="${encodeURI(previewDir)}" data-page-count="${pageCount}" data-shape="${card.shape}" data-media-type="${card.mediaType}" data-caption="${encodeURIComponent(card.caption||'')}" style="--card-ratio:${card.ratio}">
+          <div class="card-media">${card.desktop?WORKFRAME_DESKTOP:''}<img ${sourceAttribute} data-full-src="${fullImageSource}" alt="${project.bookTitles?.[cardIndex]||`${project.short} project image ${cardIndex+1}`}" draggable="false" decoding="async"></div>
           ${expandButton}
         </article>`;
       }).join('');
@@ -1693,6 +1764,10 @@
           cycleDeck(deck,1);
         });
       }
+      deck.querySelectorAll('.wf-window').forEach(win=>{
+        win.addEventListener('pointerdown',event=>event.stopPropagation());
+        win.addEventListener('click',()=>win.setAttribute('aria-pressed',String(win.getAttribute('aria-pressed')!=='true')));
+      });
       deck.querySelectorAll('.project-card').forEach(card=>{
         const expandButton=card.querySelector('[data-expand]');
         if(expandButton) expandButton.addEventListener('click',event=>{
