@@ -112,7 +112,7 @@
     .wf-desk:not(.is-touched) .wf-mail{animation-delay:1.9s}
     .wf-desk:not(.is-touched) .wf-ai{animation-delay:2.2s}
     .wf-desk:not(.is-touched) .wf-notes{animation-delay:2.5s}
-    .wf-hint{position:absolute;left:3%;bottom:4%;z-index:6;font:500 clamp(9px,1.5cqw,12px)/1 var(--sans,system-ui);letter-spacing:.06em;color:#ffffffb0;pointer-events:none;animation:wf-hint-in .8s ease 1.4s both;transition:opacity .4s ease}
+    .wf-hint{position:absolute;left:3%;bottom:4%;z-index:6;font-family:var(--sans);font-weight:800;font-size:clamp(8px,1.4cqw,11px);line-height:1;letter-spacing:.1em;text-transform:uppercase;color:#ffffffa6;pointer-events:none;animation:wf-hint-in .8s ease 1.4s both;transition:opacity .4s ease}
     .wf-desk.is-touched .wf-hint{opacity:0;animation:none}
     @media (prefers-reduced-motion:reduce){.wf-window{transition:none}.wf-desk:not(.is-touched) .wf-window{animation:none}}
     .expand-image{position:absolute;right:15px;bottom:15px;z-index:4;width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(20,20,18,.22);border-radius:50%;background:rgba(255,253,248,.88);color:#171712;cursor:pointer;box-shadow:0 5px 18px rgba(0,0,0,.18);opacity:0;transform:scale(.8);transition:opacity .2s ease,transform .2s ease,background .2s ease;backdrop-filter:blur(8px)}
