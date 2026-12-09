@@ -104,7 +104,17 @@
     .wf-dock i:nth-child(1){background:#4aa3ff}.wf-dock i:nth-child(2){background:#ffcc33}.wf-dock i:nth-child(3){background:#35c759}.wf-dock i:nth-child(4){background:#ff5e57}.wf-dock i:nth-child(5){background:#b98cff}
     .project-card.wf-desktop-card .expand-image{left:50%;top:50%;right:auto;bottom:auto;translate:-50% -50%;width:auto;height:auto;padding:11px 20px 11px 12px;border-radius:999px;display:flex;align-items:center;gap:10px;z-index:7;font:600 15px/1 var(--sans,system-ui);white-space:nowrap}
     .wf-desktop-card .expand-image .play-icon{width:30px;height:30px;padding:7px;border-radius:50%;background:#fff;color:var(--section-accent);fill:currentColor;stroke:none;flex:none}
-    @media (prefers-reduced-motion:reduce){.wf-window{transition:none}}
+    /* a quiet invitation: the windows lift one after another, twice, and a faint hint fades in; both stop at the first click */
+    @keyframes wf-lift{0%,100%{translate:0 0}40%{translate:0 -1.2cqw}}
+    @keyframes wf-hint-in{from{opacity:0}to{opacity:1}}
+    .wf-desk:not(.is-touched) .wf-window{animation:wf-lift 1.1s ease-in-out 2 both}
+    .wf-desk:not(.is-touched) .wf-browser{animation-delay:1.6s}
+    .wf-desk:not(.is-touched) .wf-mail{animation-delay:1.9s}
+    .wf-desk:not(.is-touched) .wf-ai{animation-delay:2.2s}
+    .wf-desk:not(.is-touched) .wf-notes{animation-delay:2.5s}
+    .wf-hint{position:absolute;left:3%;bottom:4%;z-index:6;font:500 clamp(9px,1.5cqw,12px)/1 var(--sans,system-ui);letter-spacing:.06em;color:#ffffffb0;pointer-events:none;animation:wf-hint-in .8s ease 1.4s both;transition:opacity .4s ease}
+    .wf-desk.is-touched .wf-hint{opacity:0;animation:none}
+    @media (prefers-reduced-motion:reduce){.wf-window{transition:none}.wf-desk:not(.is-touched) .wf-window{animation:none}}
     .expand-image{position:absolute;right:15px;bottom:15px;z-index:4;width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(20,20,18,.22);border-radius:50%;background:rgba(255,253,248,.88);color:#171712;cursor:pointer;box-shadow:0 5px 18px rgba(0,0,0,.18);opacity:0;transform:scale(.8);transition:opacity .2s ease,transform .2s ease,background .2s ease;backdrop-filter:blur(8px)}
     .project-card.is-front .expand-image{opacity:1;transform:scale(1)}
     .project-card:not(.is-front) .expand-image{pointer-events:none}
@@ -1344,6 +1354,7 @@
       <button class="wf-window wf-mail" type="button" aria-pressed="true" data-title="Mail" aria-label="Mail window highlight"></button>
       <button class="wf-window wf-ai" type="button" aria-pressed="true" data-title="AI" aria-label="AI window highlight"></button>
       <button class="wf-window wf-notes" type="button" aria-pressed="true" data-title="Notes" aria-label="Notes window highlight"></button>
+      <span class="wf-hint" aria-hidden="true">Click a window</span>
       <span class="wf-dock" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
     </div>`;
 
@@ -1766,7 +1777,7 @@
       }
       deck.querySelectorAll('.wf-window').forEach(win=>{
         win.addEventListener('pointerdown',event=>event.stopPropagation());
-        win.addEventListener('click',()=>win.setAttribute('aria-pressed',String(win.getAttribute('aria-pressed')!=='true')));
+        win.addEventListener('click',()=>{win.closest('.wf-desk').classList.add('is-touched');win.setAttribute('aria-pressed',String(win.getAttribute('aria-pressed')!=='true'));});
       });
       deck.querySelectorAll('.project-card').forEach(card=>{
         const expandButton=card.querySelector('[data-expand]');
