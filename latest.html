@@ -85,77 +85,6 @@
     .project-card[data-shape="phone"] .card-media::after{content:"";position:absolute;left:50%;top:6px;width:58px;height:14px;border-radius:999px;background:#090a08;transform:translateX(-50%);box-shadow:0 0 0 1px rgba(255,255,255,.08)}
     .project-card[data-shape="portrait"] .card-media{border-radius:13px}
     .card-media img{width:100%;height:100%;object-fit:cover;pointer-events:none;background:transparent}
-    .pf-screen { position:absolute; inset:0; container-type:inline-size; overflow:hidden; touch-action:pan-y; cursor:default;
-      background:
-        radial-gradient(120% 90% at 88% 100%, #f08a4b 0%, #c7546a 28%, transparent 62%),
-        radial-gradient(90% 80% at 20% 10%, #2a2f6e 0%, transparent 70%),
-        linear-gradient(160deg, #1b1f48 0%, #3a2a6a 45%, #7a3f74 75%, #c8636a 100%); }
-    .pf-menubar { position:absolute; inset:0 0 auto; height:4%; background:#ffffff1f; }
-    .pf-dock { position:absolute; left:50%; bottom:3.5%; transform:translateX(-50%); display:flex; gap:6px; padding:5px 8px; border-radius:10px; background:#ffffff2e; backdrop-filter:blur(6px); }
-    .pf-dock i { width:14px; height:14px; border-radius:4px; background:#ffffffb3; }
-    .pf-dock i:nth-child(1) { background:#4aa3ff; } .pf-dock i:nth-child(2) { background:#ffcc33; } .pf-dock i:nth-child(3) { background:#35c759; }
-    .pf-dock i:nth-child(4) { background:#ff5e57; } .pf-dock i:nth-child(5) { background:#b98cff; }
-    .pf-jelly { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
-    .pf-trailer { position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); z-index:5; padding:14px 26px; border:0; border-radius:999px; background:var(--blue); color:#fff; font:inherit; font-size:16px; cursor:pointer; white-space:nowrap; box-shadow:0 14px 30px -12px #2f2bffaa; transition:transform .3s var(--ease-out-expo), box-shadow .3s; }
-    .pf-trailer:hover { transform:translate(-50%, calc(-50% - 2px)); box-shadow:0 18px 36px -12px #2f2bffcc; }
-    .pf-trailer:focus-visible { outline:3px solid var(--ink); outline-offset:4px; }
-    /* ripples are drawn on top of the dashboard window */
-    .pf-jelly { z-index:3; }
-    .pf-sheet { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) scale(.7); width:86%; padding:2cqw 2.4cqw 1.6cqw; border-radius:1.4cqw; background:radial-gradient(120% 90% at 20% 0%, #26272d, #17181c 60%); color:#eee; font-family:var(--font-body); box-shadow:0 2cqw 6cqw -2cqw #000b, inset 0 0 0 .08cqw #ffffff1f; z-index:1; }
-    .pf-sheet::before { content:""; position:absolute; left:1.5cqw; top:1.3cqw; width:1.1cqw; height:1.1cqw; border-radius:50%; background:#ff5f57; box-shadow:1.8cqw 0 0 #febc2e, 3.6cqw 0 0 #6b6b70; }
-    .pf-sheet small { display:block; font-family:ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing:.14em; color:#ffffff7a; }
-    .pf-sheet-head { display:flex; justify-content:space-between; align-items:flex-start; margin:.8cqw 0 1.4cqw; }
-    .pf-sheet-head b { display:block; font-family:Georgia, 'Iowan Old Style', serif; font-weight:500; font-size:2.3cqw; }
-    .pf-sheet-head small { font-size:.75cqw; margin-top:.6cqw; }
-    .pf-toggles p { display:flex; align-items:center; flex-direction:row-reverse; justify-content:flex-start; gap:.9cqw; font-size:1.05cqw; margin:.5cqw 0; }
-    .pf-toggles i, .pf-push i { width:3.2cqw; height:1.8cqw; border-radius:2cqw; background:#ffffff33; position:relative; flex:none; }
-    .pf-toggles i::after, .pf-push i::after { content:""; position:absolute; top:.2cqw; left:.2cqw; width:1.4cqw; height:1.4cqw; border-radius:50%; background:#fff; }
-    .pf-toggles i.on { background:#eaeaea; } .pf-toggles i.on::after { left:1.6cqw; background:#1c1d22; }
-    .pf-cards { display:grid; grid-template-columns:repeat(6,1fr); gap:.9cqw; margin-bottom:1.5cqw; }
-    .pf-cards figure { margin:0; }
-    .pf-cards .mat { display:block; aspect-ratio:3 / 2.3; border-radius:1.4cqw; margin-bottom:.9cqw; background:#0c0d11; }
-    .pf-cards i { display:block; font-style:normal; font-family:ui-monospace, Menlo, monospace; font-size:.7cqw; color:#ffffff80; letter-spacing:.1em; }
-    .pf-cards b { display:block; font-family:Georgia, 'Iowan Old Style', serif; font-weight:500; font-size:1.35cqw; margin:.25cqw 0 .3cqw; }
-    .pf-cards small { font-size:.55cqw; letter-spacing:.08em; }
-    .pf-cards figure.on .mat { outline:.18cqw solid #ffffffcc; outline-offset:.25cqw; }
-    .m-jelly { border:.95cqw solid #3a35ff; box-shadow:inset 0 0 1cqw .1cqw #a9a7ff, 0 0 1.6cqw #2f2bff88; }
-    .m-ferro { border:.55cqw solid #000; box-shadow:inset 0 0 .7cqw .15cqw #ffffff88; }
-    .m-lc { border:.85cqw solid #c98a66; box-shadow:inset 0 0 1cqw .2cqw #ffd9bf; }
-    .m-sand { border:.9cqw solid #c9b48a; }
-    .m-fog { background:radial-gradient(70% 55% at 50% 45%, #24262c, #3a3d44 100%); filter:blur(.12cqw); }
-    .m-cloud { background:radial-gradient(45% 22% at 35% 62%, #9aa0aa, transparent 72%), radial-gradient(40% 20% at 70% 40%, #7e848e, transparent 72%), #17181c; }
-    .pf-controls { display:grid; grid-template-columns:1.15fr 1.15fr 1fr; gap:2.4cqw; padding-top:1.2cqw; border-top:.08cqw solid #ffffff1a; }
-    .pf-controls small { font-size:.7cqw; margin-bottom:.7cqw; }
-    .pf-slider { position:relative; height:.45cqw; border-radius:1cqw; background:#ffffff26; margin:1cqw 3cqw 1.8cqw 0; }
-    .pf-slider i { position:absolute; left:12%; top:50%; width:2cqw; height:2cqw; margin:-1cqw 0 0 -1cqw; border-radius:50%; background:#e0457f; }
-    .pf-slider em { position:absolute; right:-3cqw; top:-.6cqw; font-style:normal; font-family:ui-monospace, Menlo, monospace; font-size:.95cqw; }
-    .pf-seg { display:inline-flex; border-radius:2cqw; background:#ffffff14; padding:.25cqw; max-width:100%; margin-bottom:.8cqw; }
-    .pf-seg span { text-align:center; font-size:.95cqw; padding:.5cqw 1.3cqw; border-radius:1.6cqw; color:#ffffffa8; white-space:nowrap; }
-    .pf-seg span.on { background:#ececec; color:#17181c; }
-    .pf-swatches { display:flex; gap:1.1cqw; margin-bottom:1.1cqw; }
-    .pf-swatches i { width:2cqw; height:2cqw; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff8, transparent 55%), #e0457f; }
-    .pf-swatches i:nth-child(2){background-color:#e8672d;} .pf-swatches i:nth-child(3){background-color:#d8b530;} .pf-swatches i:nth-child(4){background-color:#3fa64a;} .pf-swatches i:nth-child(5){background-color:#2f5bd8;} .pf-swatches i:nth-child(6){background-color:#7a3fd1;}
-    .pf-swatches i.on { outline:.15cqw solid #fff; outline-offset:.3cqw; }
-    .pf-tone { position:relative; height:.5cqw; border-radius:1cqw; background:linear-gradient(90deg,#e0457f,#f4a37a); margin-bottom:.8cqw; }
-    .pf-tone i { position:absolute; left:0; top:50%; width:1.5cqw; height:1.5cqw; margin:-.75cqw 0 0 -.2cqw; border-radius:50%; background:#e0457f; box-shadow:0 0 0 .2cqw #ffffff44; }
-    .pf-row { display:flex; align-items:center; gap:1.4cqw; }
-    .pf-row small { width:3.2cqw; margin:0 0 .8cqw; }
-    /* the sheet's own paragraphs must not pick up the project description style (.project p) */
-    .pf-sheet p { max-width:none; line-height:1.5; color:inherit; }
-    .pf-sheet .pf-push { display:flex; align-items:center; gap:.9cqw; font-size:.95cqw; margin:.4cqw 0 0; }
-    .pf-push i { background:#ffffff2a; } .pf-push i::after { background:#ddd; }
-    .pf-sound { display:flex; justify-content:center; align-items:center; gap:1.6cqw; margin-top:.8cqw; }
-    .pf-sound small { margin:0 0 .8cqw; }
-    .pf-sound small { font-size:.7cqw; }
-    .pf-cards .mat { aspect-ratio:3 / 3.5; }
-    .pf-sound { display:flex; justify-content:center; align-items:center; gap:1.6cqw; margin-top:1.2cqw; }
-    .pf-sheet { transform:translate(-50%,-50%) scale(.76); width:70%; }
-    /* Playframe's first card is the live jelly screen from aybeam.com */
-    .pf-desktop-card{--blue:#2f2bff;--ink:#fff}
-    .pf-desktop-card .card-media>img{display:none}
-    .project-card.pf-desktop-card[data-media-type="video"] .expand-image{background:#2f2bff;box-shadow:0 14px 30px -12px #2f2bffaa}
-    .project-card.pf-desktop-card[data-media-type="video"] .expand-image:hover{background:#4a47ff}
-    .project-card.pf-desktop-card .expand-image .play-icon{color:#2f2bff}
     /* Workframe: the first card is a tiny desktop with four clickable windows and a Play trailer button */
     .wf-desktop-card .card-media{container-type:inline-size;background:radial-gradient(120% 100% at 30% 0%,#1d1c22,#0c0c0f 70%)}
     .wf-desktop-card .card-media>img{display:none}
@@ -401,7 +330,6 @@
     <div class="pdf-preview-pages" id="pdfPreviewPages"></div>
   </div>
 
-  <script src="js/playframe-jelly.js"></script>
   <script>
     if('scrollRestoration' in history) history.scrollRestoration='manual';
     try{history.replaceState(null,'',location.href.split(/[?#]/)[0]);}catch(error){}
@@ -1228,16 +1156,15 @@
         },
         "cards": [
           {
-            "src": "latest-assets/Playframe/Playframe v1.mp4",
-            "thumb": "latest-thumbs/Playframe/Playframe v1.jpg",
-            "shape": "landscape",
-            "ratio": "16 / 10",
-            "mediaType": "video",
-            "desktop": "playframe"
-          },
-          {
             "src": "latest-assets/Playframe/02 short.mp4",
             "thumb": "latest-thumbs/Playframe/02 short.jpg",
+            "shape": "landscape",
+            "ratio": "16 / 9",
+            "mediaType": "video"
+          },
+          {
+            "src": "latest-assets/Playframe/Playframe v1.mp4",
+            "thumb": "latest-thumbs/Playframe/Playframe v1.jpg",
             "shape": "landscape",
             "ratio": "16 / 9",
             "mediaType": "video"
@@ -1268,7 +1195,7 @@
             "shape": "landscape",
             "ratio": "16 / 9",
             "mediaType": "video",
-            "desktop": "workframe"
+            "desktop": true
           },
           {
             "src": "latest-assets/Workframe/Workframe Tall.mp4",
@@ -1431,26 +1358,6 @@
       <span class="wf-dock" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
     </div>`;
 
-    const PLAYFRAME_DESKTOP=`<div class="pf-screen" id="pf-screen" role="img" aria-label="A small Playframe screen: move your cursor toward its edges and the jelly frame reacts, as it does on a Mac">
-      <span class="pf-menubar" aria-hidden="true"></span>
-      <span class="pf-dock" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-      <canvas class="pf-jelly" id="pf-jelly" aria-hidden="true"></canvas>
-      <div class="pf-sheet">
-        <div class="pf-sheet-head">
-          <div><b>Playframe</b><small>THE FIDGET FRAME FOR YOUR SCREEN</small></div>
-          <div class="pf-toggles"><p><i class="on"></i>Show frame</p><p><i class="on"></i>Open at login</p></div>
-        </div>
-        <div class="pf-cards"><figure class="on"><span class="mat m-jelly"></span><i>01</i><b>Jelly</b><small>TRANSLUCENT · ELASTIC</small></figure><figure><span class="mat m-ferro"></span><i>02</i><b>Ferrofluid</b><small>MAGNETIC · LIQUID</small></figure><figure><span class="mat m-lc"></span><i>03</i><b>Liquid Crystal</b><small>IRIDESCENT · FLUID</small></figure><figure><span class="mat m-sand"></span><i>04</i><b>Sand</b><small>HEAVY · SCULPTED</small></figure><figure><span class="mat m-fog"></span><i>05</i><b>Fog</b><small>VOLUMETRIC · DRIFTING</small></figure><figure><span class="mat m-cloud"></span><i>06</i><b>Cloud</b><small>BROODING · RIPPLED</small></figure></div>
-        <div class="pf-controls">
-          <div><small>THICKNESS</small><div class="pf-slider"><i></i><em>1.0×</em></div><small>ENERGY</small><div class="pf-seg"><span class="on">Calm</span><span>Playful</span><span>Wild</span></div></div>
-          <div><small>JELLY COLOR</small><div class="pf-swatches"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div><div class="pf-tone"><i></i></div><small class="pf-tone-label">TONE · COOLER ← → WARMER</small></div>
-          <div><small>BEHAVIOR</small><div class="pf-row"><small>CURSOR</small><div class="pf-seg"><span class="on">Weight</span><span>Reach</span></div></div><div class="pf-row"><small>LIGHT</small><div class="pf-seg"><span class="on">Even</span><span>Classic</span></div></div><p class="pf-push"><i></i>Windows push the frame</p></div>
-        </div>
-        <div class="pf-sound"><small>REACTS TO SOUND</small><div class="pf-seg"><span class="on">Off</span><span>This Mac</span><span>Mic</span></div></div>
-      </div>
-    </div>`;
-    const DESKTOP_CARDS={workframe:{markup:WORKFRAME_DESKTOP,button:'Play trailer'},playframe:{markup:PLAYFRAME_DESKTOP,button:'Watch the trailer'}};
-
     function sectionMarkup(project,index){
       const nextColor=projects[index+1]?.colors.bg||project.colors.bg;
       const style=`--section-bg:${project.colors.bg};--next-bg:${nextColor};--section-ink:${project.colors.ink};--section-muted:${project.colors.muted};--section-accent:${project.colors.accent};--section-accent-2:${project.colors.accent2};--section-paper:${project.colors.paper}`;
@@ -1468,9 +1375,9 @@
         const pdfSource=project.bookPdfs?.[cardIndex]||'';
         const previewDir=project.bookPreviewDirs?.[cardIndex]||'';
         const pageCount=project.bookPageCounts?.[cardIndex]||5;
-        const expandButton=project.bookTitles&& !pdfSource?'':`<button class="expand-image" data-expand type="button" aria-label="${expandLabel}">${expandIcon}${card.desktop?`<span>${DESKTOP_CARDS[card.desktop].button}</span>`:''}</button>`;
-        return `<article class="project-card${card.desktop?` wf-desktop-card ${card.desktop[0]}f-desktop-card`:''}" data-card="${cardIndex}" data-pdf="${encodeURI(pdfSource)}" data-preview-dir="${encodeURI(previewDir)}" data-page-count="${pageCount}" data-shape="${card.shape}" data-media-type="${card.mediaType}" data-caption="${encodeURIComponent(card.caption||'')}" style="--card-ratio:${card.ratio}">
-          <div class="card-media">${card.desktop?DESKTOP_CARDS[card.desktop].markup:''}<img ${sourceAttribute} data-full-src="${fullImageSource}" alt="${project.bookTitles?.[cardIndex]||`${project.short} project image ${cardIndex+1}`}" draggable="false" decoding="async"></div>
+        const expandButton=project.bookTitles&& !pdfSource?'':`<button class="expand-image" data-expand type="button" aria-label="${expandLabel}">${expandIcon}${card.desktop?'<span>Play trailer</span>':''}</button>`;
+        return `<article class="project-card${card.desktop?' wf-desktop-card':''}" data-card="${cardIndex}" data-pdf="${encodeURI(pdfSource)}" data-preview-dir="${encodeURI(previewDir)}" data-page-count="${pageCount}" data-shape="${card.shape}" data-media-type="${card.mediaType}" data-caption="${encodeURIComponent(card.caption||'')}" style="--card-ratio:${card.ratio}">
+          <div class="card-media">${card.desktop?WORKFRAME_DESKTOP:''}<img ${sourceAttribute} data-full-src="${fullImageSource}" alt="${project.bookTitles?.[cardIndex]||`${project.short} project image ${cardIndex+1}`}" draggable="false" decoding="async"></div>
           ${expandButton}
         </article>`;
       }).join('');
@@ -1497,12 +1404,6 @@
     }
 
     projectsRoot.innerHTML=projects.map(sectionMarkup).join('');
-    // Playframe's first card is a live screen: touching it moves the jelly, so it must not drag the deck or open the video
-    const pfScreen=document.getElementById('pf-screen');
-    if(pfScreen){
-      ['pointerdown','click'].forEach(type=>pfScreen.addEventListener(type,event=>event.stopPropagation()));
-      PlayframeJelly.initJellyFrame({reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches});
-    }
 
     const deckStates=new WeakMap();
     const loadCardImage=card=>{
